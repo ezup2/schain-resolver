@@ -1,0 +1,17 @@
+[package]
+name = "schain-resolver"
+version = "0.1.0"
+edition = "2021"
+authors = ["Bram Weber"]
+license = "MIT"
+description = "Resolve symbolic link chains and report cycles from the command line."
+
+[dependencies]
+
+[[bin]]
+name = "schain"
+path = "src/main.rs"
+
+[lib]
+name = "schain"
+path = "src/lib.rs"
