@@ -85,3 +85,14 @@ fn dangling_target_is_reported() {
         other => panic!("expected missing target, got {other:?}"),
     }
 }
+
+#[test]
+fn missing_start_is_reported() {
+    let tree = Tree::new("start");
+    let absent = tree.root.join("absent.txt");
+
+    match resolve_chain(&absent, DEFAULT_MAX_DEPTH) {
+        Err(ResolveError::Missing(path)) => assert_eq!(path, absent),
+        other => panic!("expected missing start, got {other:?}"),
+    }
+}
